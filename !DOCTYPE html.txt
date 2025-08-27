@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequestro de Carbono - Animação Educativa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .site-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .site-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .site-header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+        }
+
+        .animation-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c5530;
+            font-size: 2.2em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .scene {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(to bottom, 
+                #87CEEB 0%, 
+                #87CEEB 60%, 
+                #8B4513 60%, 
+                #654321 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 3px solid #2c5530;
+        }
+
+        .sun {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFD700, #FFA500);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            animation: sunPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 25px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .cloud:before {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud1 {
+            top: 40px;
+            left: 100px;
+            width: 60px;
+            height: 30px;
+        }
+
+        .cloud1:before {
+            width: 30px;
+            height: 30px;
+            top: -15px;
+            left: 10px;
+        }
+
+        .cloud2 {
+            top: 70px;
+            left: 200px;
+            width: 80px;
+            height: 40px;
+            animation-delay: -2s;
+        }
+
+        .cloud2:before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 15px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .factory {
+            position: absolute;
+            top: 200px;
+            left: 50px;
+            width: 80px;
+            height: 100px;
+            transition: opacity 0.5s ease;
+        }
+
+        .factory-building {
+            width: 80px;
+            height: 60px;
+            background: #666;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .chimney {
+            width: 15px;
+            height: 40px;
+            background: #444;
+            position: absolute;
+            top: -35px;
+            left: 20px;
+        }
+
+        .chimney:after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 5px;
+            width: 5px;
+            height: 5px;
+            background: #333;
+            border-radius: 50%;
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 0;
+            transition: all 0.3s ease;
+        }
+
+        .tree-trunk {
+            width: 15px;
+            height: 40px;
+            background: #8B4513;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .tree-crown {
+            width: 50px;
+            height: 50px;
+            background: #228B22;
+            border-radius: 50%;
+            margin: -20px auto 0;
+            position: relative;
+            animation: treeGrow 4s ease-in-out infinite;
+        }
+
+        @keyframes treeGrow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .tree1 { left: 200px; }
+        .tree2 { left: 280px; }
+        .tree3 { left: 360px; }
+        .tree4 { left: 500px; }
+        .tree5 { left: 580px; }
+
+        .co2-molecule {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 100, 100, 0.9);
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: bold;
+            border: 2px solid #ff0000;
+            z-index: 10;
+        }
+
+        .co2-float {
+            animation: floatUp 6s linear infinite;
+        }
+
+        .co2-to-tree {
+            animation: moveToTree 4s ease-in-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateY(-150px) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-300px) scale(0.8);
+            }
+        }
+
+        @keyframes moveToTree {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+        }
+
+        .o2-molecule {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(100, 255, 100, 0.9);
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: bold;
+            animation: floatAway 5s linear infinite;
+            border: 2px solid #00ff00;
+            z-index: 10;
+        }
+
+        @keyframes floatAway {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) translateX(50px) scale(1.2);
+            }
+        }
+
+        .carbon-in-trunk {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #654321;
+            border-radius: 50%;
+            animation: carbonInTrunk 2s ease-in-out infinite alternate;
+            z-index: 5;
+        }
+
+        @keyframes carbonInTrunk {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        .soil-carbon {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #2F1B14;
+            border-radius: 50%;
+            animation: soilGlow 4s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes soilGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+        }
+
+        .carbon-storage {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(101, 67, 33, 0.9);
+            padding: 15px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            animation: pulse 3s ease-in-out infinite;
+            border: 2px solid #8B4513;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        .climate-indicator {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 2px solid #2c5530;
+            min-width: 180px;
+        }
+
+        .temperature {
+            color: #ff4444;
+            margin-bottom: 5px;
+        }
+
+        .co2-level {
+            color: #ff6b35;
+        }
+
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px 10px 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #45a049, #4CAF50);
+        }
+
+        .btn:active {
+            transform: translateY(0px);
+        }
+
+        .info-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .info-card p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .instructions {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .instructions h4 {
+            color: #2c5530;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .instructions p {
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(44, 85, 48, 0.1);
+            border-radius: 15px;
+            color: #2c5530;
+        }
+
+        @media (max-width: 768px) {
+            .info-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .scene {
+                height: 400px;
+            }
+            
+            .animation-title {
+                font-size: 1.8em;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+                margin: 5px;
+            }
+
+            .site-header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-header">
+        <h1>🌍 SEQUESTRO DE CARBONO INTERATIVO 🌱</h1>
+        <p>Animação Educativa sobre Mudanças Climáticas</p>
+    </div>
+
+    <div class="container">
+        <div class="instructions">
+            <h4>📚 INSTRUÇÕES PARA PROFESSORES</h4>
+            <p><strong>🎯 Como Usar:</strong> Use os botões abaixo para interagir com a animação e demonstrar os conceitos aos alunos.</p>
+            <p><strong>🌱 Plantar Árvores:</strong> Adiciona novas árvores e mostra redução imediata de CO₂ e temperatura.</p>
+            <p><strong>🏭 Liga/Desliga Fábrica:</strong> Demonstra o impacto das emissões industriais no clima.</p>
+            <p><strong>👀 Observe:</strong> Moléculas de CO₂ (vermelhas) sendo capturadas e O₂ (verde) sendo liberado.</p>
+        </div>
+
+        <h2 class="animation-title">🎬 Animação Dinâmica - Sequestro de Carbono</h2>
+        
+        <div class="scene" id="scene">
+            <div class="climate-indicator">
+                <div class="temperature">🌡️ Temperatura: +<span id="temp">1.2</span>°C</div>
+                <div class="co2-level">💨 CO₂: <span id="co2level">415</span> ppm</div>
+            </div>
+            
+            <div class="sun"></div>
+            
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            
+            <div class="factory">
+                <div class="factory-building"></div>
+                <div class="chimney"></div>
+            </div>
+            
+            <div class="tree tree1">
+                <div class="tree-crown"></div>
+                <div class="tree-trunk"></div>
+            </div>
+            
+            <div class="tree tree2">
+                <div class="tree-crown"></div>
+                <div class="tree-trunk"></div>
+            </div>
+            
+            <div class="tree tree3">
+                <div class="tree-crown"></div>
+                <div class="tree-trunk"></div>
+            </div>
+            
+            <div class="tree tree4">
+                <div class="tree-crown"></div>
+                <div class="tree-trunk"></div>
+            </div>
+            
+            <div class="tree tree5">
+                <div class="tree-crown"></div>
+                <div class="tree-trunk"></div>
+            </div>
+            
+            <div class="carbon-storage">
+                🏪 CARBONO ARMAZENADO: <span id="carbon-stored">2.5</span> toneladas
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" onclick="CarbonApp.addTrees()" id="plantBtn">🌱 Plantar Mais Árvores</button>
+            <button class="btn" onclick="CarbonApp.toggleFactory()" id="factoryBtn">🏭 Liga/Desliga Fábrica</button>
+            <button class="btn" onclick="CarbonApp.resetScene()">🔄 Reiniciar Simulação</button>
+            <button class="btn" onclick="CarbonApp.pauseAnimation()" id="pauseBtn">⏸️ Pausar Animação</button>
+        </div>
+        
+        <div class="info-panel">
+            <div class="info-card">
+                <h3>🔄 Como Funciona o Sequestro de Carbono?</h3>
+                <p><strong>Fotossíntese:</strong> As plantas capturam CO₂ da atmosfera e, com energia solar, convertem-no em glicose e oxigênio.</p>
+                <p><strong>Armazenamento:</strong> O carbono fica "preso" na biomassa (troncos, galhos, folhas) e no solo através das raízes.</p>
+                <p><strong>Duplo Estoque:</strong> 50% do carbono fica na planta e 50% vai para o solo via sistema radicular.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span>🌳 1 árvore/ano:</span>
+                        <span>22kg CO₂</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>🌲 1 hectare floresta:</span>
+                        <span>10-40 ton CO₂</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>🏭 Emissões globais:</span>
+                        <span>36 Gt CO₂/ano</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3>🌡️ Impacto nas Mudanças Climáticas</h3>
+                <p><strong>Efeito Estufa:</strong> O excesso de CO₂ na atmosfera intensifica o aquecimento global.</p>
+                <p><strong>Temperatura:</strong> Já subiu 1,2°C desde a era pré-industrial.</p>
+                <p><strong>Soluções Naturais:</strong> Florestas podem fornecer até 30% da mitigação climática necessária.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span>📈 CO₂ atual:</span>
+                        <span>415+ ppm</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>🎯 Meta Paris:</span>
+                        <span>Limitar +1,5°C</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>🌍 Florestas perdidas:</span>
+                        <span>10M ha/ano</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h4>💡 DICA EDUCATIVA</h4>
+            <p>Use esta animação para demonstrar aos alunos como as florestas são fundamentais para combater as mudanças climáticas!</p>
+            <p><strong>📖 Atividade Sugerida:</strong> Peça aos alunos para calcular quantas árvores seriam necessárias para neutralizar suas pegadas de carbono pessoais.</p>
+        </div>
+    </div>
+
+    <script>
+        // Objeto principal da aplicação
+        const CarbonApp = {
+            // Variáveis de estado
+            carbonStored: 2.5,
+            temperature: 1.2,
+            co2Level: 415,
+            factoryActive: true,
+            treeCount: 5,
+            animationPaused: false,
+            factoryInterval: null,
+            treeInterval: null,
+
+            // Função para criar moléculas de CO2 da fábrica
+            createCO2Molecule: function(x, y, delay = 0) {
+                if (this.animationPaused) return;
+                
+                setTimeout(() => {
+                    const molecule = document.createElement('div');
+                    molecule.className = 'co2-molecule co2-float';
+                    molecule.innerHTML = 'CO₂';
+                    molecule.style.left = x + 'px';
+                    molecule.style.top = y + 'px';
+                    document.getElementById('scene').appendChild(molecule);
+                    
+                    setTimeout(() => {
+                        if (molecule.parentNode) {
+                            molecule.remove();
+                        }
+                    }, 6000);
+                }, delay);
+            },
+
+            // Função para criar moléculas de CO2 indo para árvores
+            createCO2ToTree: function(fromX, fromY, toX, toY, delay = 0) {
+                if (this.animationPaused) return;
+                
+                setTimeout(() => {
+                    const molecule = document.createElement('div');
+                    molecule.className = 'co2-molecule co2-to-tree';
+                    molecule.innerHTML = 'CO₂';
+                    molecule.style.left = fromX + 'px';
+                    molecule.style.top = fromY + 'px';
+                    molecule.style.transition = 'all 2s ease-in-out';
+                    
+                    document.getElementById('scene').appendChild(molecule);
+                    
+                    setTimeout(() => {
+                        molecule.style.left = toX + 'px';
+                        molecule.style.top = toY + 'px';
+                        molecule.style.transform = 'scale(0.3)';
+                        molecule.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            this.createCarbonStorage(toX, toY);
+                            if (molecule.parentNode) {
+                                molecule.remove();
+                            }
+                        }, 2000);
+                    }, 100);
+                }, delay);
+            },
+
+            // Função para criar moléculas de O2
+            createO2Molecule: function(x, y, delay = 0) {
+                if (this.animationPaused) return;
+                
+                setTimeout(() => {
+                    const molecule = document.createElement('div');
+                    molecule.className = 'o2-molecule';
+                    molecule.innerHTML = 'O₂';
+                    molecule.style.left = x + 'px';
+                    molecule.style.top = y + 'px';
+                    document.getElementById('scene').appendChild(molecule);
+                    
+                    setTimeout(() => {
+                        if (molecule.parentNode) {
+                            molecule.remove();
+                        }
+                    }, 5000);
+                }, delay);
+            },
+
+            // Função para criar partículas de carbono armazenado
+            createCarbonStorage: function(treeX, treeY) {
+                if (this.animationPaused) return;
+                
+                // Carbono no tronco
+                for (let i = 0; i < 3; i++) {
+                    const carbonTrunk = document.createElement('div');
+                    carbonTrunk.className = 'carbon-in-trunk';
+                    carbonTrunk.style.left = (treeX + Math.random() * 10) + 'px';
+                    carbonTrunk.style.top = (treeY + 20 + Math.random() * 30) + 'px';
+                    document.getElementById('scene').appendChild(carbonTrunk);
+                    
+                    setTimeout(() => {
+                        if (carbonTrunk.parentNode) {
+                            carbonTrunk.remove();
+                        }
+                    }, 15000);
+                }
+                
+                // Carbono no solo
+                for (let i = 0; i < 4; i++) {
+                    const carbonSoil = document.createElement('div');
+                    carbonSoil.className = 'soil-carbon';
+                    carbonSoil.style.left = (treeX - 10 + Math.random() * 30) + 'px';
+                    carbonSoil.style.top = (treeY + 50 + Math.random() * 20) + 'px';
+                    document.getElementById('scene').appendChild(carbonSoil);
+                    
+                    setTimeout(() => {
+                        if (carbonSoil.parentNode) {
+                            carbonSoil.remove();
+                        }
+                    }, 20000);
+                }
+            },
+
+            // Função para animar emissões da fábrica
+            animateFactoryEmissions: function() {
+                if (!this.factoryActive || this.animationPaused) return;
+                
+                this.createCO2Molecule(85, 160, 0);
+                this.createCO2Molecule(85, 160, 1000);
+                this.createCO2Molecule(85, 160, 2000);
+                
+                this.co2Level += 0.1;
+                this.temperature += 0.001;
+                this.updateDisplay();
+            },
+
+            // Função para animar sequestro pelas árvores
+            animateTreeSequestration: function() {
+                if (this.animationPaused) return;
+                
+                const trees = document.querySelectorAll('.tree');
+                trees.forEach((tree, index) => {
+                    const rect = tree.getBoundingClientRect();
+                    const sceneRect = document.getElementById('scene').getBoundingClientRect();
+                    const treeX = rect.left - sceneRect.left + 25;
+                    const treeY = rect.top - sceneRect.top + 30;
+                    
+                    this.createO2Molecule(treeX, treeY, index * 500);
+                    
+                    const atmosphericCO2X = treeX + (Math.random() - 0.5) * 100;
+                    const atmosphericCO2Y = treeY - 100 - Math.random() * 50;
+                    
+                    this.createCO2ToTree(atmosphericCO2X, atmosphericCO2Y, treeX, treeY, index * 300);
+                    
+                    this.carbonStored += 0.01;
+                    this.co2Level -= 0.05;
+                    if (this.temperature > 1.0) this.temperature -= 0.0005;
+                });
+                this.updateDisplay();
+            },
+
+            // Função para atualizar display
+            updateDisplay: function() {
+                document.getElementById('carbon-stored').textContent = this.carbonStored.toFixed(1);
+                document.getElementById('temp').textContent = this.temperature.toFixed(1);
+                document.getElementById('co2level').textContent = Math.round(this.co2Level);
+            },
+
+            // Função para adicionar árvores
+            addTrees: function() {
+                if (this.treeCount >= 12) {
+                    alert('🌳 Máximo de árvores atingido! Já temos uma floresta muito densa.');
+                    return;
+                }
+                
+                const scene = document.getElementById('scene');
+                const newTree = document.createElement('div');
+                newTree.className = 'tree';
+                newTree.style.left = (120 + this.treeCount * 60) + 'px';
+                newTree.innerHTML = `
+                    <div class="tree-crown"></div>
+                    <div class="tree-trunk"></div>
+                `;
+                
+                scene.appendChild(newTree);
+                this.treeCount++;
+                
+                this.carbonStored += 0.5;
+                this.co2Level -= 2;
+                if (this.temperature > 1.0) this.temperature -= 0.02;
+                this.updateDisplay();
+                
+                // Feedback visual
+                newTree.style.transform = 'scale(0)';
+                setTimeout(() => {
+                    newTree.style.transition = 'transform 0.5s ease';
+                    newTree.style.transform = 'scale(1)';
+                }, 100);
+            },
+
+            // Função para ligar/desligar fábrica
+            toggleFactory: function() {
+                this.factoryActive = !this.factoryActive;
+                const factory = document.querySelector('.factory');
+                
+                if (this.factoryActive) {
+                    factory.style.opacity = '1';
+                    document.getElementById('factoryBtn').innerHTML = '🏭 Desligar Fábrica';
+                    alert('🏭 Fábrica LIGADA - Aumentando emissões de CO₂');
+                } else {
+                    factory.style.opacity = '0.3';
+                    document.getElementById('factoryBtn').innerHTML = '🏭 Ligar Fábrica';
+                    alert('🏭 Fábrica DESLIGADA - Reduzindo emissões');
+                    this.co2Level -= 5;
+                    if (this.temperature > 1.0) this.temperature -= 0.1;
+                    this.updateDisplay();
+                }
+            },
+
+            // Função para pausar/retomar animação
+            pauseAnimation: function() {
+                this.animationPaused = !this.animationPaused;
+                const btn = document.getElementById('pauseBtn');
+                
+                if (this.animationPaused) {
+                    btn.innerHTML = '▶️ Retomar Animação';
+                    btn.style.background = 'linear-gradient(135deg, #ff6b35, #f7931e)';
+                    clearInterval(this.factoryInterval);
+                    clearInterval(this.treeInterval);
+                } else {
+                    btn.innerHTML = '⏸️ Pausar Animação';
+                    btn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+                    this.startAnimations();
+                }
+            },
+
+            // Função para resetar a cena
+            resetScene: function() {
+                this.carbonStored = 2.5;
+                this.temperature = 1.2;
+                this.co2Level = 415;
+                this.factoryActive = true;
+                this.treeCount = 5;
+                this.animationPaused = false;
+                
+                // Remove árvores extras
+                const scene = document.getElementById('scene');
+                const extraTrees = scene.querySelectorAll('.tree:nth-child(n+12)');
+                extraTrees.forEach(tree => tree.remove());
+                
+                // Remove todas as partículas
+                const particles = scene.querySelectorAll('.co2-molecule, .o2-molecule, .carbon-in-trunk, .soil-carbon');
+                particles.forEach(particle => particle.remove());
+                
+                // Reseta fábrica
+                document.querySelector('.factory').style.opacity = '1';
+                document.getElementById('factoryBtn').innerHTML = '🏭 Liga/Desliga Fábrica';
+                
+                // Reseta botão de pausa
+                document.getElementById('pauseBtn').innerHTML = '⏸️ Pausar Animação';
+                document.getElementById('pauseBtn').style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+                
+                this.updateDisplay();
+                this.startAnimations();
+                alert('🔄 Simulação reiniciada! Vamos começar novamente.');
+            },
+
+            // Função para iniciar as animações
+            startAnimations: function() {
+                clearInterval(this.factoryInterval);
+                clearInterval(this.treeInterval);
+                
+                if (!this.animationPaused) {
+                    const self = this;
+                    this.factoryInterval = setInterval(() => {
+                        self.animateFactoryEmissions();
+                    }, 3000);
+                    this.treeInterval = setInterval(() => {
+                        self.animateTreeSequestration();
+                    }, 4000);
+                }
+            },
+
+            // Função de inicialização
+            init: function() {
+                this.updateDisplay();
+                this.startAnimations();
+                
+                // Adiciona instrução inicial após carregamento
+                setTimeout(() => {
+                    if (confirm('👋 Bem-vindo à animação interativa!\n\n🎯 Clique nos botões para ver o impacto das árvores no clima.\n\n🌱 Quer começar plantando uma árvore?')) {
+                        this.addTrees();
+                    }
+                }, 2000);
+            }
+        };
+
+        // Inicialização quando a página carrega
+        window.addEventListener('load', function() {
+            CarbonApp.init();
+        });
+
+        // Limpa intervalos quando sai da página
+        window.addEventListener('beforeunload', function() {
+            clearInterval(CarbonApp.factoryInterval);
+            clearInterval(CarbonApp.treeInterval);
+        });
+    </script>
+</body>
+</html>
